@@ -1,0 +1,206 @@
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 546px);
+  justify-content: space-between;
+  gap: 56px;
+  align-items: center;
+  /* The board ends 80px before the right edge in the design */
+  padding-right: 0;
+}
+.text p {
+  margin-top: 18px;
+}
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 205fr 136fr 205fr;
+  justify-items: center;
+  align-items: start;
+  min-height: 262px;
+}
+.budget {
+  width: 100%;
+  text-align: center;
+}
+.budget:first-child {
+  grid-column: 1;
+}
+.budget:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1;
+}
+.dial {
+  position: relative;
+  padding: 0 6%;
+}
+.over .dial {
+  --on: var(--peach);
+}
+.dial et-badge {
+  position: absolute;
+  left: 50%;
+  bottom: -27px;
+  translate: -50% 0;
+  --size: 79px;
+}
+h3 {
+  margin-top: 40px;
+  font-size: 28.8px;
+  line-height: 37px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.spent {
+  font-size: 32.4px;
+  line-height: 42px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.left {
+  margin-top: 2px;
+  font-size: 26px;
+  line-height: 34px;
+  letter-spacing: 0;
+  color: var(--soft);
+  transition: color 0.4s ease;
+}
+.over .left {
+  color: var(--peach);
+}
+.move {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 78px;
+}
+.move button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--night);
+  transition: transform 0.35s var(--ease);
+}
+.move et-icon {
+  transition: transform 0.5s var(--ease);
+}
+.moved et-icon {
+  transform: rotate(180deg);
+}
+.move button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid #fff;
+  animation: ring 2.8s ease-out infinite;
+}
+.moved button::before {
+  animation: none;
+  opacity: 0;
+}
+.move button:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) {
+  .move button:hover {
+    transform: scale(1.06);
+  }
+}
+@keyframes ring {
+  from {
+    opacity: 0.6;
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+.chip {
+  position: absolute;
+  top: 13px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--peach);
+  color: var(--night);
+  pointer-events: none;
+  --from: -170%;
+  --to: 170%;
+  animation: fly 0.9s var(--ease) both;
+}
+.chip.back {
+  --from: 170%;
+  --to: -170%;
+}
+@keyframes fly {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from)) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(var(--to)) scale(0.7);
+  }
+}
+@media (max-width: 1000px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: start;
+    gap: 48px;
+  }
+  .text {
+    max-width: 480px;
+  }
+  .board {
+    width: min(100%, 546px);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 767px) {
+  .inner {
+    gap: 32px;
+  }
+  .text p {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .board {
+    grid-template-columns: 128fr 92fr 128fr;
+    min-height: 164px;
+    max-width: 380px;
+  }
+  .dial et-badge {
+    bottom: -17px;
+    --size: 49px;
+  }
+  h3 {
+    margin-top: 25px;
+    font-size: 18px;
+    line-height: 23px;
+  }
+  .spent {
+    font-size: 20.2px;
+    line-height: 26px;
+  }
+  .left {
+    font-size: 16.3px;
+    line-height: 21px;
+  }
+  .move {
+    margin-top: 29px;
+  }
+}

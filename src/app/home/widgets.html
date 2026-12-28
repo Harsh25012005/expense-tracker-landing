@@ -1,0 +1,149 @@
+<section>
+  <div class="dusk">
+    <et-dusk class="tall" />
+    <div class="top" etReveal>
+      <h2 class="t-title">
+        See it without<br class="to-phone" />
+        opening the app
+      </h2>
+      <p class="soft">Twelve widgets for your phone, in three sizes and three looks.</p>
+    </div>
+
+    <div class="grid">
+      <article class="w month" etReveal aria-label="Large widget: this month">
+        <div class="between">
+          <h3>Left to spend</h3>
+          <et-logo [name]="false" />
+        </div>
+        <p class="big"><et-count [value]="16540" before="₹" /></p>
+        <div class="dial">
+          <et-gauge [share]="0.63" [count]="61" [inner]="107" [outer]="134.7" [width]="2.34" />
+          <p><span class="percent">63%</span>of budget used</p>
+        </div>
+        <ul class="rows">
+          @for (row of recent; track row.name) {
+            <li>
+              <et-badge [name]="row.icon" />
+              <div>
+                <b>{{ row.name }}</b>
+                <p>{{ row.note }}</p>
+              </div>
+              <span>₹{{ row.amount }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+
+      <article class="w left" etReveal style="--wait: 80ms" aria-label="Medium widget: left to spend">
+        <div class="between">
+          <div>
+            <h3>Left to spend</h3>
+            <p class="big"><et-count [value]="16540" before="₹" /></p>
+            <p class="note">₹2,756 a day for 6 days</p>
+          </div>
+          <et-badge name="plus" />
+        </div>
+        <et-ruler [count]="55" [share]="0.63" />
+      </article>
+
+      <article class="w small next" etReveal style="--wait: 140ms" aria-label="Small widget: next bill">
+        <div class="who">
+          <et-badge name="bills" />
+          <div>
+            <h3><b>Broadband</b></h3>
+            <p>{{ paid() ? 'Paid' : 'Tomorrow' }}</p>
+          </div>
+        </div>
+        <p class="mid">₹799</p>
+        <button type="button" [class.paid]="paid()" [attr.aria-pressed]="paid()" (click)="paid.set(!paid())">
+          @if (paid()) {
+            <et-icon name="check" />
+          }
+          {{ paid() ? 'Paid' : 'Mark paid' }}
+        </button>
+      </article>
+
+      <article class="w small goal" etReveal style="--wait: 200ms" aria-label="Small widget: goal">
+        <div class="who">
+          <et-badge name="travel" />
+          <div>
+            <h3><b>Goa trip</b></h3>
+            <p>by 30 April</p>
+          </div>
+        </div>
+        <p class="mid">45%</p>
+        <et-ruler [count]="24" [share]="0.45" />
+        <p class="note">₹22,000 to go</p>
+      </article>
+
+      <article class="w calendar" etReveal style="--wait: 160ms" aria-label="Large widget: spending calendar">
+        <div class="between">
+          <h3><b>December</b></h3>
+          <span class="sum">₹28,460</span>
+        </div>
+        <div class="days" aria-hidden="true">
+          @for (letter of letters; track $index) {
+            <span class="letter">{{ letter }}</span>
+          }
+          @for (day of days; track day.day) {
+            <span
+              class="day"
+              [class.today]="day.today"
+              [class.ahead]="!day.fill && !day.today"
+              [style.--fill]="day.fill"
+              [style.--i]="day.day"
+              >{{ day.day }}</span
+            >
+          }
+        </div>
+        <p class="sr-only">A brighter day means more was spent. Today is 25 December.</p>
+      </article>
+
+      <article class="w coming" etReveal aria-label="Medium widget: coming up">
+        <div class="between">
+          <h3>Coming up</h3>
+          <span class="sum">₹12,799</span>
+        </div>
+        <ul class="rows">
+          @for (row of coming; track row.name) {
+            <li>
+              <et-badge [name]="row.icon" />
+              <div>
+                <b>{{ row.name }}</b>
+                <p>{{ row.note }}</p>
+              </div>
+              <span>₹{{ row.amount }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+
+      <article class="w quick" etReveal style="--wait: 80ms" aria-label="Medium widget: quick add">
+        <div class="between">
+          <h3>Add expense</h3>
+          <et-logo [name]="false" />
+        </div>
+        <ul>
+          @for (item of quick; track item.name) {
+            <li><et-badge [name]="item.icon" />{{ item.name }}</li>
+          }
+        </ul>
+      </article>
+
+      <article class="w week" etReveal style="--wait: 160ms" aria-label="Medium widget: this week">
+        <div>
+          <h3>This week</h3>
+          <p class="big"><et-count [value]="7800" before="₹" /></p>
+          <p class="note">₹640 less than last week</p>
+        </div>
+        <ul aria-hidden="true">
+          @for (day of week; track $index) {
+            <li [class.today]="day.today">
+              <i [class.dot]="!day.tall" [style.--tall]="day.tall" [style.--i]="$index"></i>{{ day.letter }}
+            </li>
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

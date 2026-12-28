@@ -1,0 +1,59 @@
+/* Every colour, font and size from the Figma page "10 Landing page". */
+
+/* The design sets the rupee sign in Figtree and everything else in Hanken Grotesk. */
+@font-face {
+  font-family: 'Rupee';
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+20B9;
+}
+
+:root {
+  --font: 'Rupee', 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  --bg: #050608;
+  --ink: #fff;
+  --soft: #dce4ec;
+  --muted: #a9b3be;
+  --night: #0b0d10;
+  --peach: #ffb38f;
+  --line: rgb(255 255 255 / 0.12);
+  --tick-off: rgb(255 255 255 / 0.28);
+
+  --pale: #d6dae2;
+  --peach-panel: #e8c8b7;
+  --button: linear-gradient(#fff, #dce4ec);
+  --glass: rgb(18 22 29 / 0.72);
+
+  /* Category colours, the same as in the app */
+  --food: #e4a282;
+  --groceries: #e6efee;
+  --transport: #9fb0b8;
+  --shopping: #c99a86;
+  --bills: #8fb3c4;
+  --home: #dcc7ac;
+  --music: #bdc3e2;
+  --travel: #a5d0d2;
+
+  --side: 80px;
+  --space: 130px;
+  --panel: 48px;
+  --band: 56px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 1240px) {
+  :root {
+    --side: 40px;
+    --space: 112px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --side: 20px;
+    --space: 88px;
+    --panel: 40px;
+    --band: 40px;
+  }
+}

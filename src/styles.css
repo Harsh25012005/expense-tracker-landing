@@ -1,0 +1,281 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 18px/1.5 var(--font);
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+ul,
+ol,
+dl {
+  list-style: none;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px rgb(5 6 8 / 0.7);
+}
+::selection {
+  background: var(--peach);
+  color: var(--night);
+}
+
+/* Text */
+.t-hero {
+  font-size: 68px;
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  white-space: pre-line;
+}
+.t-title {
+  font-size: 46px;
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  white-space: pre-line;
+}
+.t-sub {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.t-label {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+}
+.t-small {
+  font-size: 14.5px;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.t-number {
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.muted {
+  color: var(--muted);
+}
+.soft {
+  color: var(--soft);
+}
+.peach {
+  color: var(--peach);
+}
+@media (max-width: 1240px) {
+  .t-hero {
+    font-size: 58px;
+  }
+  .t-title {
+    font-size: 42px;
+  }
+  .t-number {
+    font-size: 46px;
+  }
+}
+@media (max-width: 767px) {
+  body {
+    font-size: 16px;
+  }
+  .t-hero {
+    /* Small enough for the longest line to stay on one row */
+    font-size: min(42px, 11.4vw);
+    line-height: 1.08;
+  }
+  .t-title {
+    font-size: min(32px, 8.6vw);
+    line-height: 1.14;
+  }
+  .t-number {
+    font-size: 34px;
+    line-height: 1.12;
+  }
+}
+
+/* Layout */
+.section {
+  padding: 0 var(--side) var(--space);
+}
+.inner {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 48px;
+}
+.head > p {
+  flex: 0 1 420px;
+}
+.to-phone {
+  display: none;
+}
+@media (max-width: 900px) {
+  .head {
+    display: grid;
+    justify-content: start;
+    gap: 18px;
+  }
+  .head > p {
+    max-width: 480px;
+  }
+}
+@media (max-width: 767px) {
+  /* On a phone the space sits above each part */
+  .section {
+    padding: var(--space) var(--side) 0;
+  }
+  .head {
+    gap: 12px;
+  }
+  .to-phone {
+    display: revert;
+  }
+  .from-tablet {
+    display: none;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 28px;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: rgb(255 255 255 / 0.12);
+  transition:
+    transform 0.35s var(--ease),
+    background-color 0.25s ease,
+    box-shadow 0.35s var(--ease);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn.main {
+  background: var(--button);
+  color: var(--night);
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+    background-color: rgb(255 255 255 / 0.2);
+  }
+  .btn.main:hover {
+    box-shadow: 0 14px 34px rgb(5 8 21 / 0.45);
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 767px) {
+  .btn {
+    padding: 14px 22px;
+  }
+  .actions {
+    gap: 10px;
+  }
+}
+
+/* The dusk sky behind the hero, the widgets and the last part */
+.dusk {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Motion. Parts wait hidden only when scripts run (html.js). */
+.js [etReveal]:not(.in) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+[etReveal] {
+  transition:
+    opacity 0.8s var(--ease) var(--wait, 0ms),
+    transform 0.8s var(--ease) var(--wait, 0ms);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.enter {
+  animation: enter 0.9s var(--ease) both var(--wait, 0ms);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [etReveal]:not(.in) {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,382 @@
+section {
+  padding-bottom: var(--space);
+}
+.dusk {
+  padding: 90px var(--side) 144px;
+  border-radius: var(--band);
+}
+.top {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+h2 {
+  white-space: normal;
+}
+
+/* A widget keeps its proportions like on a phone: --u is one design pixel. */
+.grid {
+  --u: min(1px, calc((100vw - 2 * var(--side) - 52px) / 1167));
+  display: grid;
+  grid-template-columns: repeat(3, calc(389 * var(--u)));
+  grid-template-areas:
+    'month left calendar'
+    'month smalls calendar'
+    'coming quick week';
+  justify-content: center;
+  gap: 26px;
+  margin-top: 67px;
+}
+.month {
+  grid-area: month;
+}
+.left {
+  grid-area: left;
+}
+.next,
+.goal {
+  grid-area: smalls;
+  align-self: end;
+}
+.goal {
+  justify-self: end;
+}
+.calendar {
+  grid-area: calendar;
+}
+.coming {
+  grid-area: coming;
+}
+.quick {
+  grid-area: quick;
+}
+.week {
+  grid-area: week;
+}
+
+.w {
+  position: relative;
+  height: calc(181.8 * var(--u));
+  padding: calc(17.3 * var(--u)) calc(20.7 * var(--u));
+  border-radius: calc(28 * var(--u));
+  background: rgb(18 22 29 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 calc(34 * var(--u)) rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(7px) brightness(0.9);
+  font-size: calc(16.7 * var(--u));
+  line-height: 1.33;
+}
+.month,
+.calendar {
+  height: calc(407.4 * var(--u));
+}
+.small {
+  width: calc(181.8 * var(--u));
+  padding: calc(16.1 * var(--u));
+}
+@media (hover: hover) {
+  .w {
+    transition:
+      opacity 0.8s var(--ease) var(--wait, 0ms),
+      transform 0.8s var(--ease) var(--wait, 0ms),
+      background-color 0.4s ease;
+  }
+  .w:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+}
+h3 {
+  font-size: calc(17.3 * var(--u));
+}
+b {
+  font-weight: 500;
+}
+.big {
+  margin: 0 0 0 calc(-3 * var(--u));
+  font-size: calc(52.9 * var(--u));
+  line-height: 1.15;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.mid {
+  margin-top: calc(6 * var(--u));
+  font-size: calc(36.8 * var(--u));
+  line-height: 1.17;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.note {
+  opacity: 0.85;
+}
+.sum {
+  font-size: calc(18.4 * var(--u));
+}
+.between {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+.w et-logo {
+  font-size: calc(16.4 * var(--u));
+  margin-top: calc(4 * var(--u));
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: calc(9.3 * var(--u));
+  line-height: 1.28;
+  --size: calc(43.7 * var(--u));
+}
+.who p,
+.rows p {
+  opacity: 0.78;
+}
+
+/* This month */
+.month .dial {
+  position: relative;
+  width: calc(272 * var(--u));
+  margin: calc(17 * var(--u)) auto 0;
+}
+.month .dial p {
+  position: absolute;
+  inset: auto 0 calc(-3 * var(--u));
+  text-align: center;
+}
+.percent {
+  display: block;
+  font-size: calc(43.7 * var(--u));
+  line-height: 1.18;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+.rows {
+  display: grid;
+  gap: calc(12 * var(--u));
+  --size: calc(48.3 * var(--u));
+}
+.month .rows {
+  margin: calc(21 * var(--u)) 0 0 calc(-2 * var(--u));
+}
+.coming .rows {
+  margin: calc(8 * var(--u)) 0 0 calc(-2 * var(--u));
+}
+.rows li {
+  display: flex;
+  align-items: center;
+  gap: calc(11.6 * var(--u));
+}
+.rows div {
+  flex: 1;
+}
+.rows b {
+  font-size: calc(17.8 * var(--u));
+}
+.rows li > span {
+  font-size: calc(18.4 * var(--u));
+  letter-spacing: -0.01em;
+}
+
+/* Left to spend */
+.left et-badge {
+  --size: calc(55.2 * var(--u));
+}
+.left et-ruler {
+  --tall: calc(27.6 * var(--u));
+  --off: rgb(255 255 255 / 0.35);
+  --tick: calc(2.8 * var(--u));
+  margin-top: calc(11 * var(--u));
+}
+
+/* Small ones */
+.next button {
+  position: absolute;
+  inset: auto calc(16.1 * var(--u)) calc(16.1 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: calc(46 * var(--u));
+  border-radius: 999px;
+  background: #fff;
+  color: var(--night);
+  font-size: calc(17.3 * var(--u));
+  font-weight: 500;
+  --icon: calc(20 * var(--u));
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.3s var(--ease);
+}
+.next button.paid {
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
+}
+.next button:active {
+  transform: scale(0.96);
+}
+.goal et-ruler {
+  --tall: calc(18.4 * var(--u));
+  --off: rgb(255 255 255 / 0.35);
+  --tick: calc(2.8 * var(--u));
+  margin-top: calc(9 * var(--u));
+}
+.goal .note {
+  margin-top: calc(8 * var(--u));
+}
+
+/* Calendar */
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, calc(44.9 * var(--u)));
+  gap: calc(6.9 * var(--u)) calc(6.45 * var(--u));
+  margin: calc(9 * var(--u)) 0 0 calc(-3 * var(--u));
+  text-align: center;
+}
+.letter {
+  margin-bottom: calc(-1.5 * var(--u));
+  opacity: 0.78;
+}
+.day {
+  display: grid;
+  place-items: center;
+  height: calc(56.4 * var(--u));
+  border-radius: calc(22 * var(--u));
+  background: rgb(255 255 255 / var(--fill, 0));
+  font-size: calc(17.3 * var(--u));
+  font-weight: 500;
+  transition:
+    opacity 0.5s ease calc(var(--i) * 22ms + 0.25s),
+    transform 0.6s var(--ease) calc(var(--i) * 22ms + 0.25s);
+}
+.letter + .day {
+  grid-column: 2;
+}
+.today.day {
+  background: #fff;
+  color: var(--bg);
+}
+.ahead {
+  color: rgb(255 255 255 / 0.6);
+}
+:host-context(.js) .calendar:not(.in) .day {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+/* Quick add */
+.quick ul {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(13 * var(--u));
+}
+.quick li {
+  display: grid;
+  justify-items: center;
+  gap: calc(8 * var(--u));
+  width: calc(59.8 * var(--u));
+  font-size: calc(15.5 * var(--u));
+  line-height: 1.33;
+  --size: calc(59.8 * var(--u));
+}
+
+/* This week */
+.week {
+  display: flex;
+  justify-content: space-between;
+}
+.week .big {
+  font-size: calc(43.7 * var(--u));
+}
+.week .note {
+  position: absolute;
+  bottom: calc(18 * var(--u));
+  width: calc(129 * var(--u));
+}
+.week ul {
+  display: flex;
+  align-items: end;
+  gap: calc(1.2 * var(--u));
+}
+.week li {
+  display: grid;
+  justify-items: center;
+  gap: calc(7 * var(--u));
+  width: calc(27.6 * var(--u));
+  color: rgb(255 255 255 / 0.78);
+}
+.week i {
+  width: calc(20.7 * var(--u));
+  height: calc(var(--tall) * var(--u));
+  border-radius: calc(10.4 * var(--u));
+  background: rgb(255 255 255 / 0.45);
+  transform-origin: 50% 100%;
+  transition: transform 0.8s var(--ease) calc(var(--i) * 70ms + 0.2s);
+}
+.week .dot {
+  width: calc(6.9 * var(--u));
+  height: calc(6.9 * var(--u));
+  background: rgb(255 255 255 / 0.3);
+}
+.week .today {
+  color: #fff;
+}
+.week .today i {
+  background: #fff;
+}
+:host-context(.js) .week:not(.in) i {
+  transform: scaleY(0);
+}
+
+/* Two columns on a tablet. "Left to spend" is already in the large one. */
+@media (max-width: 1060px) {
+  .grid {
+    --u: min(1px, calc((100vw - 2 * var(--side) - 24px) / 778));
+    grid-template-columns: repeat(2, calc(389 * var(--u)));
+    grid-template-areas:
+      'month calendar'
+      'smalls week'
+      'coming quick';
+    gap: 24px;
+  }
+  .left {
+    display: none;
+  }
+}
+/* The phone design keeps four */
+@media (max-width: 767px) {
+  .dusk {
+    padding: 56px var(--side) 114px;
+  }
+  section {
+    padding: var(--space) 0 0;
+  }
+  .top {
+    justify-items: start;
+    gap: 12px;
+    text-align: left;
+  }
+  .top p {
+    max-width: 330px;
+  }
+  .grid {
+    --u: min(1.1px, calc((100vw - 2 * var(--side)) / 389));
+    grid-template-columns: calc(389 * var(--u));
+    grid-template-areas: 'month' 'smalls' 'quick';
+    gap: 16px;
+    margin-top: 42px;
+  }
+  .calendar,
+  .coming,
+  .week {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :host-context(.js) .calendar:not(.in) .day,
+  :host-context(.js) .week:not(.in) i {
+    opacity: 1;
+    transform: none;
+  }
+}
